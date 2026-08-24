@@ -1,0 +1,173 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+:root {
+    --clr-primary: hsl(158, 36%, 37%);
+    --clr-primary-light: hsl(158, 36%, 50%);
+    --clr-neutral-dark: hsl(212, 21%, 14%);
+    --clr-neutral-grayish-blue: hsl(228, 12%, 48%);
+    --clr-neutral-light-grayish-blue: hsl(228, 33%, 97%);
+    --ff-primary: 'Montserrat', sans-serif;
+
+    --ff-secondary: 'Fraunces', serif;
+    --ff-base: 'Montserrat', sans-serif;
+    --fw-regular: 500;
+    --fw-bold: 700;
+}
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+*{
+    margin: 0;
+    padding: 0;
+}
+html, body {
+    height: 100%;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: hsl(228, 12%, 48%);
+}
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+input,
+button,
+textarea,
+select {
+    font: inherit;
+    line-height: inherit;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--ff-secondary);
+    font-weight: var(--fw-bold);
+    line-height: 1.2;
+}
+h1 {
+    font-size: 2rem;
+    color: hsl(212, 21%, 14%);
+}
+
+/* general styling */
+
+body {
+    line-height: 1.7;
+    font-family: var(--ff-base);
+    font-weight: var(--fw-regular);
+    font-size: 0.875rem;
+    color: var(--clr-neutral-grayish-blue);
+    background-color: var(--clr-neutral-light-grayish-blue);
+    display: grid;
+    min-height: 100vh;
+    place-content: center;
+    margin: 1rem;
+}
+
+.flex-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.visually-hidden:not(:focus):not(:active) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.button {
+    display: inline-flex;
+    text-decoration: none;
+    background-color: var(--clr-primary);
+    color: #fff;
+    font-family: var(--ff-primary);
+    font-weight: var(--fw-bold);
+    font-size: 0.875rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+}
+
+.button[data-icon="shopping-cart"]::before {
+    content: url('./images/icon-cart.svg');
+}
+
+.button:is(:hover, :focus) {
+    background-color: var(--clr-primary-light);
+}
+
+.product {
+    --content-padding: 2rem;
+    --content-spacing: 1rem;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    display: grid;
+    max-width: 600px;
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    max-width: 600px;
+}
+
+
+@media (min-width: 600px) {
+    .product {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.product__content {
+    padding: var(--content-padding);
+    display: flex;
+    gap: var(--content-spacing);
+    flex-direction: column;
+    justify-content: center;
+}
+
+.product__category {
+    font-size: 0.8125rem;
+    font-family: var(--ff-primary);
+    color: var(--clr-neutral-grayish-blue);
+    text-transform: uppercase;
+    letter-spacing: 0.5em;
+}
+
+.product__title {
+    font-family: 'Fraunces', serif;
+    font-weight: var(--fw-bold);
+    font-size: 2.1rem;
+    color: var(--clr-neutral-dark);
+}
+
+.product__current-price {
+    font-family: var(--ff-secondary);
+    font-weight: var(--fw-bold);
+    font-size: 2rem;
+    color: var(--clr-primary);
+}
